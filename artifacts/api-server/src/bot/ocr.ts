@@ -123,7 +123,8 @@ export function parseProfileFromText(text: string): ProfileScan {
         // With PSM 11 there can be garbage tokens between "Lord" and the real IGN
         // (e.g. "(2", "y", "'") — skip any candidate that is too short or has
         // fewer than 2 actual letters.
-        const letterCount = (s: string) => (s.match(/[a-záéíóúüñA-ZÁÉÍÓÚÜÑ]/g) ?? []).length;
+        // \p{L} matches any Unicode letter (Latin, Japanese ツ, Chinese, Arabic…)
+        const letterCount = (s: string) => (s.match(/\p{L}/gu) ?? []).length;
         const isValidIgn = (s: string) =>
           s.length >= 3 &&
           !/^\d+$/.test(s) &&

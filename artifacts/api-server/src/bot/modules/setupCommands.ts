@@ -6,6 +6,7 @@ import {
 } from "discord.js";
 import { GuildConfig } from "../../db/schemas";
 import { logger } from "../../lib/logger";
+import { invalidateConfigCache } from "./sweeperCommands";
 
 export const setupCommandDefs = [
   new SlashCommandBuilder()
@@ -86,6 +87,7 @@ export async function handleSetupCommand(
         { allianceTag: tag, gameServerId: servidor },
         { upsert: true, returnDocument: "after", setDefaultsOnInsert: true },
       );
+      invalidateConfigCache(guildId);
 
       await interaction.reply({
         embeds: [
@@ -141,6 +143,7 @@ export async function handleSetupCommand(
         { $set: update },
         { upsert: true, returnDocument: "after", setDefaultsOnInsert: true },
       );
+      invalidateConfigCache(guildId);
 
       const updated = Object.keys(update).length;
       const chanList = [
@@ -182,6 +185,7 @@ export async function handleSetupCommand(
         { inactiveDays: dias },
         { upsert: true, returnDocument: "after", setDefaultsOnInsert: true },
       );
+      invalidateConfigCache(guildId);
 
       await interaction.reply({
         embeds: [
@@ -214,6 +218,7 @@ export async function handleSetupCommand(
         { $set: { guestRoleId: guestRole.id, memberRoleId: memberRole.id } },
         { upsert: true, returnDocument: "after", setDefaultsOnInsert: true },
       );
+      invalidateConfigCache(guildId);
 
       await interaction.reply({
         embeds: [
