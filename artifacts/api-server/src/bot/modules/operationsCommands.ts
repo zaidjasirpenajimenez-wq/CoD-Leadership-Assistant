@@ -86,7 +86,7 @@ function buildRaidEmbed(
       { name: "Total", value: String(counts.tanks + counts.dps), inline: true },
     )
     .setTimestamp()
-    .setFooter({ text: "Kingdom Guardian Pro — Operaciones • +10 pts por participar" });
+    .setFooter({ text: "CoD Leadership Assistant — Operaciones • +10 pts por participar" });
 }
 
 export async function handleOperationsCommand(
@@ -153,7 +153,7 @@ export async function handleOperationsCommand(
         { name: "🧱 Constructores enviados", value: "0", inline: true },
       )
       .setTimestamp()
-      .setFooter({ text: "Kingdom Guardian Pro — Logística • +5 pts por enviar constructores" });
+    .setFooter({ text: "CoD Leadership Assistant — Logística • +5 pts por enviar constructores" });
 
     const row = new ActionRowBuilder<ButtonBuilder>().addComponents(
       new ButtonBuilder()

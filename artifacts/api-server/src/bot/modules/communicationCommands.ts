@@ -138,7 +138,7 @@ export async function handleAnnouncementCommand(
       { name: "\u200b",        value: "\u200b",                                         inline: true },
     )
     .setTimestamp()
-    .setFooter({ text: "Kingdom Guardian Pro  •  Alto Mando" });
+    .setFooter({ text: "CoD Leadership Assistant  •  Alto Mando" });
 
   const placeholderRow = new ActionRowBuilder<ButtonBuilder>().addComponents(
     new ButtonBuilder().setCustomId("ann_read:PLACEHOLDER").setLabel("✅ Confirmar Lectura").setStyle(ButtonStyle.Secondary),
@@ -200,7 +200,7 @@ export async function handleEventCommand(
       { name: "\u200b",          value: "\u200b",                                            inline: true },
     )
     .setTimestamp()
-    .setFooter({ text: "Kingdom Guardian Pro  •  Gestión de Eventos  •  +10 pts por asistencia" });
+    .setFooter({ text: "CoD Leadership Assistant  •  Gestión de Eventos  •  +10 pts por asistencia" });
 
   const placeholderRow = new ActionRowBuilder<ButtonBuilder>().addComponents(
     new ButtonBuilder().setCustomId("evt_attend:PLACEHOLDER").setLabel("🟢 Asistiré").setStyle(ButtonStyle.Success),

@@ -129,7 +129,7 @@ export async function handlePerfilCommand(
         },
       )
       .setTimestamp()
-      .setFooter({ text: "Kingdom Guardian Pro — Hoja de Servicio" });
+      .setFooter({ text: "CoD Leadership Assistant — Hoja de Servicio" });
 
     if (merits.length > 0) {
       embed.addFields({ name: "🎖️ Méritos y Medallas", value: merits.join("  "), inline: false });
@@ -230,7 +230,7 @@ export async function handlePointsCommand(
               { name: "Ejecutado por", value: `<@${interaction.user.id}>`, inline: true },
             )
             .setTimestamp()
-            .setFooter({ text: "Kingdom Guardian Pro — Reset Semanal" }),
+            .setFooter({ text: "CoD Leadership Assistant — Reset Semanal" }),
         ],
       });
     }
@@ -301,7 +301,7 @@ export async function handleBoxCommand(
             { name: "Sorteo ejecutado por", value: `<@${interaction.user.id}>`, inline: true },
           )
           .setTimestamp()
-          .setFooter({ text: "Kingdom Guardian Pro — Sistema de Recompensas Transparente" }),
+            .setFooter({ text: "CoD Leadership Assistant — Sistema de Recompensas Transparente" }),
       ],
     });
   } catch (err) {

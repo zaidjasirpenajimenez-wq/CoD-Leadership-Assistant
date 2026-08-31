@@ -105,7 +105,7 @@ export async function handleBlacklistCommand(
             )
             .setDescription("⚠️ Si este jugador intenta verificarse, el sistema alertará automáticamente al liderazgo.")
             .setTimestamp()
-            .setFooter({ text: "Kingdom Guardian Pro — Lista Negra" }),
+            .setFooter({ text: "CoD Leadership Assistant — Lista Negra" }),
         ],
         ephemeral: true,
       });
@@ -153,7 +153,7 @@ export async function handleBlacklistCommand(
               { name: "👮 Removido por",   value: `<@${interaction.user.id}>`, inline: true },
             )
             .setTimestamp()
-            .setFooter({ text: "Kingdom Guardian Pro — Lista Negra" }),
+            .setFooter({ text: "CoD Leadership Assistant — Lista Negra" }),
         ],
         ephemeral: true,
       });
@@ -182,7 +182,7 @@ export async function handleBlacklistCommand(
             .setColor(0xed4245)
             .setDescription(lines.join("\n").slice(0, 4000))
             .addFields({ name: "Total", value: `**${entries.length}** entrada(s)`, inline: true })
-            .setFooter({ text: "Kingdom Guardian Pro — Lista Negra · Alerta automática en #player-verification" })
+            .setFooter({ text: "CoD Leadership Assistant — Lista Negra · Alerta automática en #player-verification" })
             .setTimestamp(),
         ],
       });
@@ -220,7 +220,7 @@ export async function handleBlacklistCommand(
               ...(entry.notes ? [{ name: "📝 Notas", value: entry.notes, inline: false }] : []),
             )
             .setTimestamp()
-            .setFooter({ text: "Kingdom Guardian Pro — Lista Negra" }),
+            .setFooter({ text: "CoD Leadership Assistant — Lista Negra" }),
         ],
         ephemeral: true,
       });

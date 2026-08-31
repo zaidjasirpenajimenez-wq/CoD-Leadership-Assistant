@@ -119,7 +119,7 @@ function buildEventEmbed(opts: {
       { name: `❌ No pueden (${opts.declined.length})`,   value: String(opts.declined.length), inline: true },
       { name: "📣 Organiza",          value: `<@${opts.createdBy}>`,                              inline: true },
     )
-    .setFooter({ text: `ID: ${opts.shortId} · Kingdom Guardian Pro — Eventos · +10 pts por confirmar asistencia` })
+    .setFooter({ text: `ID: ${opts.shortId} · CoD Leadership Assistant — Eventos · +10 pts por confirmar asistencia` })
     .setTimestamp();
 }
 
@@ -253,7 +253,7 @@ export async function handleEventoCommand(interaction: ChatInputCommandInteracti
             .setTitle("📅 Próximos Eventos de la Alianza")
             .setColor(0x4488ff)
             .setDescription(lines.join("\n\n"))
-            .setFooter({ text: "Kingdom Guardian Pro — Eventos" })
+                    .setFooter({ text: "CoD Leadership Assistant — Eventos" })
             .setTimestamp(),
         ],
       });
@@ -399,7 +399,7 @@ export function startEventoScheduler(client: Client): void {
                       `¡El evento comienza en **30 minutos**!\n\n${event.description}`,
                     )
                     .addFields({ name: "🕐 Hora", value: `<t:${ts}:t> (<t:${ts}:R>)`, inline: true })
-                    .setFooter({ text: "Kingdom Guardian Pro — Eventos · ¡Prepárate!" })
+                    .setFooter({ text: "CoD Leadership Assistant — Eventos · ¡Prepárate!" })
                     .setTimestamp(),
                 ],
               }),

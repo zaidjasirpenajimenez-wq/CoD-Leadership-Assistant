@@ -176,7 +176,7 @@ function buildAlertEmbed(
       { name: "❌ No disponible", value: responderBar(counts.no),    inline: true },
     )
     .setTimestamp()
-    .setFooter({ text: "Kingdom Guardian Pro  •  Sistema Táctico  •  Responde abajo 👇" });
+    .setFooter({ text: "CoD Leadership Assistant  •  Sistema Táctico  •  Responde abajo 👇" });
 }
 
 export async function handleWarCommand(interaction: ChatInputCommandInteraction): Promise<void> {
@@ -248,7 +248,7 @@ export async function handleWarCommand(interaction: ChatInputCommandInteraction)
           { name: "\u200b",              value: "\u200b",                      inline: true },
         )
         .setTimestamp()
-        .setFooter({ text: "Kingdom Guardian Pro  •  Comando Táctico  •  Ejecuten la orden" });
+        .setFooter({ text: "CoD Leadership Assistant  •  Comando Táctico  •  Ejecuten la orden" });
 
       const pingContent = mentionRole ? `<@&${mentionRole.id}>` : null;
       await chan.send({
@@ -289,7 +289,7 @@ export async function handleWarCommand(interaction: ChatInputCommandInteraction)
           { name: "\u200b",           value: "\u200b",                    inline: true },
         )
         .setTimestamp()
-        .setFooter({ text: "Kingdom Guardian Pro  •  Comando Táctico  •  ¡A las posiciones!" });
+        .setFooter({ text: "CoD Leadership Assistant  •  Comando Táctico  •  ¡A las posiciones!" });
 
       const pingContent = mentionRole ? `<@&${mentionRole.id}>` : null;
       await chan.send({
@@ -340,7 +340,7 @@ export async function handleWarCommand(interaction: ChatInputCommandInteraction)
           { name: "📊 Alertas totales",      value: `**${totalAlerts}**`,  inline: true },
           { name: "🏅 Puntos repartidos",    value: `**${totalPtsAll}**`,  inline: true },
         )
-        .setFooter({ text: `Mostrando las últimas ${logs.length} alertas · Kingdom Guardian Pro` })
+        .setFooter({ text: `Mostrando las últimas ${logs.length} alertas · CoD Leadership Assistant` })
         .setTimestamp();
 
       await interaction.editReply({ embeds: [embed] });
@@ -576,7 +576,7 @@ export async function handleAlertConfirmSelect(interaction: StringSelectMenuInte
     if (oldEmbed) {
       const closedEmbed = EmbedBuilder.from(oldEmbed)
         .setColor(0x57f287)
-        .setFooter({ text: `Kingdom Guardian Pro  •  Alerta cerrada — ${confirmedIds.length} asistencia(s) confirmada(s)` });
+        .setFooter({ text: `CoD Leadership Assistant  •  Alerta cerrada — ${confirmedIds.length} asistencia(s) confirmada(s)` });
       await originalMsg.edit({ embeds: [closedEmbed], components: buildDisabledAlertButtons(messageId, confirmedIds.length) });
     }
   }

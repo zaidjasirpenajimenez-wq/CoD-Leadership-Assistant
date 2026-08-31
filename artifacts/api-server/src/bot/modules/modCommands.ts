@@ -99,7 +99,7 @@ export async function handleModCommand(interaction: ChatInputCommandInteraction)
           { name: "📋 Razón",       value: reason,                                   inline: false },
         )
         .setTimestamp()
-        .setFooter({ text: "Kingdom Guardian Pro  •  Registro de Moderación" });
+        .setFooter({ text: "CoD Leadership Assistant  •  Registro de Moderación" });
 
       await interaction.reply({ embeds: [embed], ephemeral: true });
       await logMod(embed);
@@ -131,7 +131,7 @@ export async function handleModCommand(interaction: ChatInputCommandInteraction)
           { name: "📋 Razón",      value: reason,                                   inline: false },
         )
         .setTimestamp()
-        .setFooter({ text: "Kingdom Guardian Pro  •  Registro de Moderación" });
+        .setFooter({ text: "CoD Leadership Assistant  •  Registro de Moderación" });
 
       await interaction.reply({ embeds: [embed], ephemeral: true });
       await logMod(embed);
@@ -166,7 +166,7 @@ export async function handleModCommand(interaction: ChatInputCommandInteraction)
           { name: "📋 Razón",        value: reason,                                   inline: false },
         )
         .setTimestamp()
-        .setFooter({ text: "Kingdom Guardian Pro  •  Registro de Moderación" });
+        .setFooter({ text: "CoD Leadership Assistant  •  Registro de Moderación" });
 
       await interaction.reply({ embeds: [embed], ephemeral: true });
       await logMod(embed);
@@ -207,7 +207,7 @@ export async function handleModCommand(interaction: ChatInputCommandInteraction)
           ...(warns >= 3 ? [{ name: "🚨 AUTO-ACCIÓN", value: "Se ha aplicado **timeout automático** por acumular 3 advertencias.", inline: false }] : []),
         )
         .setTimestamp()
-        .setFooter({ text: "Kingdom Guardian Pro  •  Registro de Moderación" });
+        .setFooter({ text: "CoD Leadership Assistant  •  Registro de Moderación" });
 
       await interaction.reply({ embeds: [embed], ephemeral: true });
       await logMod(embed);
@@ -231,7 +231,7 @@ export async function handleModCommand(interaction: ChatInputCommandInteraction)
           { name: "🔍 Filtro",       value: filterUser ? `<@${filterUser.id}>` : "Todos", inline: true },
         )
         .setTimestamp()
-        .setFooter({ text: "Kingdom Guardian Pro  •  Registro de Moderación" });
+        .setFooter({ text: "CoD Leadership Assistant  •  Registro de Moderación" });
 
       await interaction.reply({ embeds: [embed], ephemeral: true });
     }

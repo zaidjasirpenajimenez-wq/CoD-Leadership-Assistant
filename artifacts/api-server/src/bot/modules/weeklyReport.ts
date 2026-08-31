@@ -74,7 +74,7 @@ async function postWeeklyTopPlayers(
           .setTitle(`📋 TOP SEMANAL — [${allianceTag}]`)
           .setColor(0x5865f2)
           .setDescription(`*Sin actividad registrada este domingo.*`)
-          .setFooter({ text: "Kingdom Guardian Pro  •  Ranking dominical" })
+          .setFooter({ text: "CoD Leadership Assistant  •  Ranking dominical" })
           .setTimestamp(),
       ],
     });
@@ -98,7 +98,7 @@ async function postWeeklyTopPlayers(
         .setTitle(`📋 TOP SEMANAL — [${allianceTag}]`)
         .setColor(0x5865f2)
         .setDescription(`📅 **${dateLabel}**\n\n${lines.join("\n")}`)
-        .setFooter({ text: "Kingdom Guardian Pro  •  Ranking semanal" })
+        .setFooter({ text: "CoD Leadership Assistant  •  Ranking semanal" })
         .setTimestamp(),
     ],
     allowedMentions: { parse: ["everyone"] },

@@ -11,7 +11,7 @@ import { invalidateConfigCache } from "./sweeperCommands";
 export const setupCommandDefs = [
   new SlashCommandBuilder()
     .setName("setup")
-    .setDescription("Configurar Kingdom Guardian en este servidor")
+    .setDescription("Configurar CoD Leadership Assistant en este servidor")
     .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
     .addSubcommand((s) =>
       s
@@ -107,7 +107,7 @@ export async function handleSetupCommand(
               { name: "🔒 Verificación filtrada", value: "Activa",           inline: true },
             )
             .setTimestamp()
-            .setFooter({ text: "Kingdom Guardian Pro  •  Configuración" }),
+            .setFooter({ text: "CoD Leadership Assistant  •  Configuración" }),
         ],
         ephemeral: true,
       });
@@ -173,7 +173,7 @@ export async function handleSetupCommand(
               chanList.join("\n"),
             )
             .setTimestamp()
-            .setFooter({ text: "Kingdom Guardian Pro  •  Configuración" }),
+            .setFooter({ text: "CoD Leadership Assistant  •  Configuración" }),
         ],
         ephemeral: true,
       });
@@ -204,7 +204,7 @@ export async function handleSetupCommand(
               { name: "📢 Notificación", value: "Canal Mod Logs",      inline: true },
             )
             .setTimestamp()
-            .setFooter({ text: "Kingdom Guardian Pro  •  Configuración" }),
+            .setFooter({ text: "CoD Leadership Assistant  •  Configuración" }),
         ],
         ephemeral: true,
       });
@@ -237,7 +237,7 @@ export async function handleSetupCommand(
               { name: "🤖 Flujo automático",              value: "Guest → OCR → Miembro", inline: false },
             )
             .setTimestamp()
-            .setFooter({ text: "Kingdom Guardian Pro  •  Configuración" }),
+            .setFooter({ text: "CoD Leadership Assistant  •  Configuración" }),
         ],
         ephemeral: true,
       });
@@ -251,7 +251,7 @@ export async function handleSetupCommand(
               .setTitle("⚙️  Sin Configuración")
               .setColor(0xed4245)
               .setDescription("Este servidor aún no está configurado.\nUsa `/setup alliance` para empezar.")
-              .setFooter({ text: "Kingdom Guardian Pro  •  Configuración" }),
+              .setFooter({ text: "CoD Leadership Assistant  •  Configuración" }),
           ],
           ephemeral: true,
         });
@@ -289,7 +289,7 @@ export async function handleSetupCommand(
               { name: "\u200b",                                                    value: "\u200b",                             inline: true },
             )
             .setTimestamp()
-            .setFooter({ text: "Kingdom Guardian Pro  •  Configuración  •  Solo visible para ti" }),
+            .setFooter({ text: "CoD Leadership Assistant  •  Configuración  •  Solo visible para ti" }),
         ],
         ephemeral: true,
       });

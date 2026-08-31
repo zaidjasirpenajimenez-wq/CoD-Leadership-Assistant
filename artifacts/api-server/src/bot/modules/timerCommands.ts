@@ -115,7 +115,7 @@ export async function handleTimerCommand(
               { name: "🆔 ID", value: timer._id.toString(), inline: false },
             )
             .setTimestamp()
-            .setFooter({ text: "Kingdom Guardian Pro — Timer System" }),
+            .setFooter({ text: "CoD Leadership Assistant — Timer System" }),
         ],
         ephemeral: true,
       });
@@ -203,7 +203,7 @@ async function fireDueTimers(client: Client): Promise<void> {
             .setColor(0x5865f2)
             .setDescription(timer.message)
             .setTimestamp()
-            .setFooter({ text: `Kingdom Guardian Pro — Timer | Programado por <@${timer.createdBy}>` }),
+            .setFooter({ text: `CoD Leadership Assistant — Timer | Programado por <@${timer.createdBy}>` }),
         ],
       });
 
@@ -248,7 +248,7 @@ async function checkExpiringPacts(client: Client): Promise<void> {
               { name: "Vence", value: `<t:${expiresTs}:R>`, inline: true },
             )
             .setTimestamp()
-            .setFooter({ text: "Kingdom Guardian Pro — Alerta Diplomática" }),
+            .setFooter({ text: "CoD Leadership Assistant — Alerta Diplomática" }),
         ],
       });
 
@@ -304,7 +304,7 @@ export function startInactivityChecker(client: Client): void {
                 `Se detectaron **${inactiveCount}** soldados sin actividad en los últimos **${inactiveDays} días**.\n\nUsa \`/stats inactivity\` para ver la lista completa.`,
               )
               .setTimestamp()
-              .setFooter({ text: "Kingdom Guardian Pro — Control de Inactividad" }),
+              .setFooter({ text: "CoD Leadership Assistant — Control de Inactividad" }),
           ],
         });
       }
@@ -392,7 +392,7 @@ export async function postMonthlyLeaderboard(client: Client, guildId: string): P
         .setDescription(lines.join("\n"))
         .addFields({ name: "Soldados activos ese mes", value: String(top.length), inline: true })
         .setTimestamp()
-        .setFooter({ text: "Kingdom Guardian Pro — Los puntos han sido reiniciados" }),
+        .setFooter({ text: "CoD Leadership Assistant — Los puntos han sido reiniciados" }),
     ],
   });
 

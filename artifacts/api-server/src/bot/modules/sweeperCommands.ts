@@ -98,7 +98,7 @@ export function registerVerificationListener(client: Client): void {
                 `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
               )
               .addFields({ name: "💡 ¿Qué hacer?", value: "Sube una captura **clara y completa** de tu perfil del juego.", inline: false })
-              .setFooter({ text: "Kingdom Guardian Pro  •  Sistema de Verificación" })
+              .setFooter({ text: "CoD Leadership Assistant  •  Sistema de Verificación" })
               .setTimestamp(),
           ],
         });
@@ -122,7 +122,7 @@ export function registerVerificationListener(client: Client): void {
                   { name: "🎮 Servidor requerido", value: `**#${config.gameServerId}**`, inline: true },
                   { name: "💡 ¿Qué hacer?",        value: `Asegúrate de que el número **#${config.gameServerId}** sea visible en la imagen.`, inline: false },
                 )
-                .setFooter({ text: "Kingdom Guardian Pro  •  Sistema de Verificación" })
+                .setFooter({ text: "CoD Leadership Assistant  •  Sistema de Verificación" })
                 .setTimestamp(),
             ],
           });
@@ -149,7 +149,7 @@ export function registerVerificationListener(client: Client): void {
                     { name: "🗡️ IGN detectado",       value: profile.ign ?? "Desconocido", inline: true },
                   )
                   .setTimestamp()
-                  .setFooter({ text: "Kingdom Guardian Pro  •  Sistema de Verificación" }),
+                  .setFooter({ text: "CoD Leadership Assistant  •  Sistema de Verificación" }),
               ],
             });
           }
@@ -165,7 +165,7 @@ export function registerVerificationListener(client: Client): void {
                   `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
                 )
                 .addFields({ name: "ℹ️ Info", value: "No puedes verificarte en una alianza de otro servidor.", inline: false })
-                .setFooter({ text: "Kingdom Guardian Pro  •  Sistema de Verificación" })
+                .setFooter({ text: "CoD Leadership Assistant  •  Sistema de Verificación" })
                 .setTimestamp(),
             ],
           });
@@ -208,7 +208,7 @@ export function registerVerificationListener(client: Client): void {
                       { name: "✅ Alianza requerida", value: config.allianceTag,          inline: true },
                     )
                     .setTimestamp()
-                    .setFooter({ text: "Kingdom Guardian Pro  •  Sistema de Verificación" }),
+                    .setFooter({ text: "CoD Leadership Assistant  •  Sistema de Verificación" }),
                 ],
               }).catch(() => {});
             }
@@ -224,7 +224,7 @@ export function registerVerificationListener(client: Client): void {
                     `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
                   )
                   .addFields({ name: "ℹ️ Info", value: "Solo los miembros de la alianza pueden verificarse aquí.", inline: false })
-                  .setFooter({ text: "Kingdom Guardian Pro  •  Sistema de Verificación" })
+                  .setFooter({ text: "CoD Leadership Assistant  •  Sistema de Verificación" })
                   .setTimestamp(),
               ],
             });
@@ -251,7 +251,7 @@ export function registerVerificationListener(client: Client): void {
                     { name: "🗡️ IGN detectado", value: profile.ign ?? "Desconocido", inline: true },
                   )
                   .setTimestamp()
-                  .setFooter({ text: "Kingdom Guardian Pro  •  Revisión Manual Requerida" }),
+                .setFooter({ text: "CoD Leadership Assistant  •  Revisión Manual Requerida" }),
               ],
             }).catch(() => {});
           }
@@ -286,7 +286,7 @@ export function registerVerificationListener(client: Client): void {
                     { name: "👮 Agregado por",    value: `<@${banned.addedBy}>`,          inline: true },
                   )
                   .setTimestamp()
-                  .setFooter({ text: "Kingdom Guardian Pro — Lista Negra · Verificación bloqueada silenciosamente" }),
+                .setFooter({ text: "CoD Leadership Assistant — Lista Negra · Verificación bloqueada silenciosamente" }),
               ],
             }).catch(() => {});
           }
@@ -302,7 +302,7 @@ export function registerVerificationListener(client: Client): void {
                   `Contacta a un R4/R5 si crees que esto es un error.\n` +
                   `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
                 )
-                .setFooter({ text: "Kingdom Guardian Pro  •  Sistema de Verificación" })
+                .setFooter({ text: "CoD Leadership Assistant  •  Sistema de Verificación" })
                 .setTimestamp(),
             ],
           }).catch(() => {});
@@ -375,7 +375,7 @@ export function registerVerificationListener(client: Client): void {
               ...(profile.alliance   ? [{ name: "⚔️ Alianza",   value: profile.alliance,         inline: true }] : []),
             )
             .setTimestamp()
-            .setFooter({ text: "Kingdom Guardian Pro  •  Sistema de Verificación" }),
+            .setFooter({ text: "CoD Leadership Assistant  •  Sistema de Verificación" }),
         ],
       });
     } catch (err) {
@@ -391,7 +391,7 @@ export function registerVerificationListener(client: Client): void {
               `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
             )
             .addFields({ name: "💡 Sugerencia", value: "Asegúrate de subir una captura **nítida** de tu perfil del juego, con buena iluminación y sin recortes.", inline: false })
-            .setFooter({ text: "Kingdom Guardian Pro  •  Sistema de Verificación" })
+            .setFooter({ text: "CoD Leadership Assistant  •  Sistema de Verificación" })
             .setTimestamp(),
         ],
       });
@@ -450,7 +450,7 @@ export async function handleSweeperCommand(interaction: ChatInputCommandInteract
         { name: "⚠️ Sospechosos",          value: `**${suspects.length}**`,                 inline: true },
       )
       .setTimestamp()
-      .setFooter({ text: "Kingdom Guardian Pro  •  Sistema Sweeper Anti-Espía" });
+      .setFooter({ text: "CoD Leadership Assistant  •  Sistema Sweeper Anti-Espía" });
 
     if (suspects.length > 0) {
       embed.addFields({

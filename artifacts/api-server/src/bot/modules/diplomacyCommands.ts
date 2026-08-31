@@ -69,7 +69,7 @@ export async function handleDiplomacyCommand(interaction: ChatInputCommandIntera
         .setTitle("🛰️  RADAR DIPLOMÁTICO")
         .setColor(0x5865f2)
         .setTimestamp()
-        .setFooter({ text: "Kingdom Guardian Pro  •  Panel Diplomático" });
+        .setFooter({ text: "CoD Leadership Assistant  •  Panel Diplomático" });
 
       if (pacts.length === 0) {
         embed.setDescription(
@@ -153,8 +153,8 @@ export async function handleDiplomacyCommand(interaction: ChatInputCommandIntera
         .setTimestamp()
         .setFooter({
           text: expiresAt
-            ? "⚠️ El bot avisará 48h antes del vencimiento  •  Kingdom Guardian Pro"
-            : "Kingdom Guardian Pro  •  Panel Diplomático",
+            ? "⚠️ El bot avisará 48h antes del vencimiento  •  CoD Leadership Assistant"
+            : "CoD Leadership Assistant  •  Panel Diplomático",
         });
 
       await interaction.reply({ embeds: [embed] });

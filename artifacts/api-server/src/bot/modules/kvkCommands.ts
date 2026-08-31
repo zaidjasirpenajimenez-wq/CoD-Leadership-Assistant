@@ -88,7 +88,7 @@ export async function handleKvkCommand(interaction: ChatInputCommandInteraction)
             .setDescription(`La temporada **${nombre}** ha comenzado oficialmente.\n\nTodos los miembros pueden registrar sus estadísticas con \`/kvk register\`.`)
             .addFields({ name: "Iniciado por", value: `<@${interaction.user.id}>`, inline: true })
             .setTimestamp()
-            .setFooter({ text: "Kingdom Guardian Pro — KVK Tracker" }),
+            .setFooter({ text: "CoD Leadership Assistant — KVK Tracker" }),
         ],
       });
 
@@ -128,7 +128,7 @@ export async function handleKvkCommand(interaction: ChatInputCommandInteraction)
               { name: "Bonificación", value: "+15 puntos semanales", inline: true },
             )
             .setTimestamp()
-            .setFooter({ text: "Kingdom Guardian Pro — KVK Tracker" }),
+            .setFooter({ text: "CoD Leadership Assistant — KVK Tracker" }),
         ],
         ephemeral: sub === "register",
       });

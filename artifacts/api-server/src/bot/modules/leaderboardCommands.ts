@@ -65,7 +65,7 @@ export async function handleLeaderboardCommand(
               { name: "Líder semanal", value: `<@${top[0].discordId}>`, inline: true },
             )
             .setTimestamp()
-            .setFooter({ text: "Kingdom Guardian Pro — Sistema de Puntos Semanales" }),
+            .setFooter({ text: "CoD Leadership Assistant — Sistema de Puntos Semanales" }),
         ],
       });
 
@@ -105,7 +105,7 @@ export async function handleLeaderboardCommand(
               { name: "Leyenda de la alianza", value: `<@${top[0].discordId}>`, inline: true },
             )
             .setTimestamp()
-            .setFooter({ text: "Kingdom Guardian Pro — Hall of Fame" }),
+            .setFooter({ text: "CoD Leadership Assistant — Hall of Fame" }),
         ],
       });
     }

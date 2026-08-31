@@ -158,7 +158,7 @@ export async function handleMisionCommand(interaction: ChatInputCommandInteracti
               claimedStr,
             )
             .addFields(fields)
-            .setFooter({ text: "Kingdom Guardian Pro — Misiones Semanales · Se reinician cada lunes" })
+            .setFooter({ text: "CoD Leadership Assistant — Misiones Semanales · Se reinician cada lunes" })
             .setTimestamp(),
         ],
       });
@@ -216,7 +216,7 @@ export async function handleMisionCommand(interaction: ChatInputCommandInteracti
               { name: "🎁 Recompensa",     value: `**+${TOTAL_REWARD_PTS} puntos** acreditados`,  inline: true },
               { name: "📅 Semana",          value: `\`${weekKey}\``,                               inline: true },
             )
-            .setFooter({ text: "Kingdom Guardian Pro — Misiones Semanales · ¡Hasta la próxima!" })
+            .setFooter({ text: "CoD Leadership Assistant — Misiones Semanales · ¡Hasta la próxima!" })
             .setTimestamp(),
         ],
       });
@@ -246,7 +246,7 @@ export async function handleMisionCommand(interaction: ChatInputCommandInteracti
             .setColor(0xffd700)
             .setDescription(lines.join("\n"))
             .addFields({ name: "✅ Completados", value: `**${claims.length}** soldados`, inline: true })
-            .setFooter({ text: "Kingdom Guardian Pro — Misiones Semanales" })
+            .setFooter({ text: "CoD Leadership Assistant — Misiones Semanales" })
             .setTimestamp(),
         ],
       });

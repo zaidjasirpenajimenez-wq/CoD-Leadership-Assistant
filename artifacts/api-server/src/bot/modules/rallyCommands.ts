@@ -99,7 +99,7 @@ function buildRallyEmbed(opts: {
     .setFooter({
       text: opts.closed
         ? "Rally cerrado — ¡A la batalla!"
-        : "Kingdom Guardian Pro — Rally Coordinator • +10 pts por unirse",
+        : "CoD Leadership Assistant — Rally Coordinator • +10 pts por unirse",
     });
 
   if (opts.participants.length > 0) {

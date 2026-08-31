@@ -1,4 +1,4 @@
-# Kingdom Guardian Pro
+# CoD Leadership Assistant
 
 Bot de Discord para la gestión de una alianza de Call of Dragons: moderación,
 órdenes de guerra, solicitudes de recursos, verificación de perfiles mediante
@@ -143,7 +143,7 @@ pnpm build
 ## Visual Studio Code y Copilot
 
 El repositorio incluye tareas y una configuración de lanzamiento en `.vscode`.
-Abre la carpeta raíz, selecciona **Run Kingdom Guardian Pro bot** en el panel
+Abre la carpeta raíz, selecciona **Run CoD Leadership Assistant bot** en el panel
 de ejecución y pulsa iniciar. La configuración carga automáticamente el `.env`
 local sin incluir sus valores en el repositorio.
 

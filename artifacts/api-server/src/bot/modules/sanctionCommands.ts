@@ -114,7 +114,7 @@ export async function handleSanctionCommand(
               { name: "Registrado por", value: `<@${interaction.user.id}>`, inline: true },
             )
             .setTimestamp()
-            .setFooter({ text: "Kingdom Guardian Pro — Libro de Sanciones" }),
+            .setFooter({ text: "CoD Leadership Assistant — Libro de Sanciones" }),
         ],
       });
 
@@ -131,7 +131,7 @@ export async function handleSanctionCommand(
         .setThumbnail(target.displayAvatarURL())
         .addFields({ name: "Total", value: String(sanctions.length), inline: true })
         .setTimestamp()
-        .setFooter({ text: "Kingdom Guardian Pro — Libro de Sanciones" });
+        .setFooter({ text: "CoD Leadership Assistant — Libro de Sanciones" });
 
       if (sanctions.length === 0) {
         embed.setDescription("✅ Este miembro no tiene sanciones registradas.");

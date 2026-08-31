@@ -102,7 +102,7 @@ function buildPollEmbed(opts: {
       winner,
     )
     .addFields(fields)
-    .setFooter({ text: `ID: ${opts.shortId} · Organizado por <@${opts.createdBy}> · Kingdom Guardian Pro` })
+    .setFooter({ text: `ID: ${opts.shortId} · Organizado por <@${opts.createdBy}> · CoD Leadership Assistant` })
     .setTimestamp();
 }
 
@@ -227,7 +227,7 @@ export async function handlePollCommand(interaction: ChatInputCommandInteraction
             .setTitle("📊 Votaciones Activas")
             .setColor(0x5865f2)
             .setDescription(lines.join("\n"))
-            .setFooter({ text: "Kingdom Guardian Pro — Polls" })
+            .setFooter({ text: "CoD Leadership Assistant — Polls" })
             .setTimestamp(),
         ],
       });

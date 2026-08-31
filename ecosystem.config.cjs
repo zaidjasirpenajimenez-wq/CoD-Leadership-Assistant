@@ -1,7 +1,7 @@
 module.exports = {
   apps: [
     {
-      name: "kingdom-guardian-pro",
+      name: "cod-leadership-assistant",
       cwd: __dirname,
       script: "./artifacts/api-server/dist/index.mjs",
       interpreter: "node",

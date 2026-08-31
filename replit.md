@@ -1,4 +1,4 @@
-# Kingdom Guardian Pro
+# CoD Leadership Assistant
 
 Sistema integrado de Bot de Discord y Dashboard Web para gestión militar, logística y contrainteligencia en Call of Dragons.
 

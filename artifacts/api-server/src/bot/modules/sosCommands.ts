@@ -52,7 +52,7 @@ export async function handleSosCommand(interaction: ChatInputCommandInteraction)
       { name: "✅ En camino", value: "0 soldados", inline: true },
     )
     .setTimestamp()
-    .setFooter({ text: "Kingdom Guardian Pro — EMERGENCIA MILITAR" });
+    .setFooter({ text: "CoD Leadership Assistant — EMERGENCIA MILITAR" });
 
   const row = new ActionRowBuilder<ButtonBuilder>().addComponents(
     new ButtonBuilder()

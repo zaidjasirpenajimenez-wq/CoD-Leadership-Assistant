@@ -147,7 +147,7 @@ function buildRequestEmbed(opts: {
       { name: "📊 Estado",                value: st.label,               inline: false },
     )
     .setTimestamp()
-    .setFooter({ text: "Kingdom Guardian Pro  •  Banco de Suministros  •  +5 pts al donante confirmado" });
+    .setFooter({ text: "CoD Leadership Assistant  •  Banco de Suministros  •  +5 pts al donante confirmado" });
 }
 
 export async function handleResourceCommand(
@@ -291,7 +291,7 @@ export async function handleResourceButton(interaction: ButtonInteraction): Prom
                 { name: "📦 Recursos",    value: recursos,        inline: true },
                 { name: "🤝 Donante",     value: donorName,       inline: true },
               )
-              .setFooter({ text: "Kingdom Guardian Pro — Banco de Suministros" })
+              .setFooter({ text: "CoD Leadership Assistant — Banco de Suministros" })
               .setTimestamp(),
           ],
         }),
@@ -448,7 +448,7 @@ export async function handleDonateCommand(interaction: ChatInputCommandInteracti
       { name: "🏅 Pts ganados",        value: `**${totalDonations * 5}**`, inline: true },
       { name: "📊 Recursos acumulados", value: totalResLine, inline: false },
     )
-    .setFooter({ text: `Mostrando las últimas ${logs.length} donaciones · Kingdom Guardian Pro` })
+    .setFooter({ text: `Mostrando las últimas ${logs.length} donaciones · CoD Leadership Assistant` })
     .setTimestamp();
 
   await interaction.editReply({ embeds: [embed] });
@@ -509,7 +509,7 @@ export async function handleResourceHistory(interaction: ChatInputCommandInterac
       { name: "❌ Canceladas",  value: `**${totalCancelled}**`, inline: true },
       { name: "📊 Total",       value: `**${totalDone + totalCancelled}**`, inline: true },
     )
-    .setFooter({ text: `Mostrando las últimas ${logs.length} solicitudes · Kingdom Guardian Pro` })
+    .setFooter({ text: `Mostrando las últimas ${logs.length} solicitudes · CoD Leadership Assistant` })
     .setTimestamp();
 
   await interaction.editReply({ embeds: [embed] });

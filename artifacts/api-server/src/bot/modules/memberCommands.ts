@@ -96,7 +96,7 @@ export async function handleMemberCommand(
           },
         )
         .setTimestamp()
-        .setFooter({ text: "Kingdom Guardian Pro — Búsqueda de Miembro" });
+        .setFooter({ text: "CoD Leadership Assistant — Búsqueda de Miembro" });
 
       if (kvkRecord) {
         embed.addFields({
@@ -146,7 +146,7 @@ export async function handleMemberCommand(
             .setColor(0x4488ff)
             .setDescription(`\`\`\`\n${header}\n${chunks[0]}\n\`\`\``)
             .setTimestamp()
-            .setFooter({ text: "Kingdom Guardian Pro — Exportación de Roster" }),
+            .setFooter({ text: "CoD Leadership Assistant — Exportación de Roster" }),
         ],
       });
 

@@ -110,7 +110,7 @@ export async function handleStatsCommand(
               },
             )
             .setTimestamp()
-            .setFooter({ text: "Kingdom Guardian Pro — Briefing Ejecutivo" }),
+            .setFooter({ text: "CoD Leadership Assistant — Briefing Ejecutivo" }),
         ],
       });
 
@@ -154,7 +154,7 @@ export async function handleStatsCommand(
             .setDescription(lines.join("\n").slice(0, 4000))
             .addFields({ name: "Total inactivos", value: String(inactive.length), inline: true })
             .setTimestamp()
-            .setFooter({ text: "Kingdom Guardian Pro — Control de Inactividad" }),
+            .setFooter({ text: "CoD Leadership Assistant — Control de Inactividad" }),
         ],
       });
     }
