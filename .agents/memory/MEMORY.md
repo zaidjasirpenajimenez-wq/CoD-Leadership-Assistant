@@ -1,0 +1,1 @@
+- [Build del monorepo](workspace-build.md) — el build completo necesita PORT y BASE_PATH para compilar el sandbox importado.

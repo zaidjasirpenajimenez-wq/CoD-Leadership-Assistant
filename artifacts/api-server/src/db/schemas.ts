@@ -14,6 +14,7 @@ export interface IGuildConfig extends Document {
     leaderboard?: string;
     announcements?: string;
     weeklyReport?: string;
+    spyReports?: string;
 
     eventos?: string;
   };
@@ -41,6 +42,7 @@ const GuildConfigSchema = new Schema<IGuildConfig>(
       leaderboard: String,
       announcements: String,
       weeklyReport: String,
+      spyReports: String,
       eventos: String,
     },
     gameServerId: { type: String, default: null },

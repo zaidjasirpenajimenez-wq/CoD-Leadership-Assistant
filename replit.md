@@ -5,13 +5,15 @@ Sistema integrado de Bot de Discord y Dashboard Web para gestión militar, logí
 ## Run & Operate
 
 - `pnpm --filter @workspace/api-server run dev` — run the API server + Discord bot (port 8080)
+- `pnpm install` — install the imported workspace dependencies
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
+- `pnpm run test:ocr` — run deterministic OCR parser checks without Discord or MongoDB
 - Required env: `DISCORD_TOKEN`, `MONGODB_URI`
 
 ## Stack
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
+- pnpm workspaces, Node.js 20, TypeScript 5.9
 - API: Express 5
 - Bot: discord.js v14 (Multi-Tenancy — multi-server)
 - DB: MongoDB Atlas + Mongoose (strict schemas)

@@ -77,7 +77,9 @@ export function registerVerificationListener(client: Client): void {
     if (!imageAttachment) return;
 
     // Show typing indicator so the user knows the bot is working
-    await message.channel.sendTyping().catch(() => {});
+    if ("sendTyping" in message.channel && typeof message.channel.sendTyping === "function") {
+      await message.channel.sendTyping().catch(() => {});
+    }
 
     try {
       const text = await processImageOcr(imageAttachment.url);
