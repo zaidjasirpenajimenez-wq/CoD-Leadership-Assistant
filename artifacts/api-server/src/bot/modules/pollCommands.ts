@@ -315,7 +315,11 @@ async function closeAndUpdatePollMessage(guild: import("discord.js").Guild, poll
 
 /** Run every minute — auto-closes expired polls */
 export function startPollScheduler(client: Client): void {
+  let running = false;
+
   setInterval(async () => {
+    if (running) return;
+    running = true;
     try {
       const expired = await AlliancePoll.find({ closed: false, endsAt: { $lte: new Date() } }).lean();
       for (const p of expired) {
@@ -328,6 +332,8 @@ export function startPollScheduler(client: Client): void {
       }
     } catch (err) {
       logger.error({ err }, "Poll scheduler error");
+    } finally {
+      running = false;
     }
   }, 60_000);
 

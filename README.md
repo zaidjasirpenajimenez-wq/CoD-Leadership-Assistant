@@ -73,6 +73,61 @@ pnpm build
 pnpm start
 ```
 
+## Ejecución 24/7 en Windows con PM2
+
+No dejes el bot dependiendo de una terminal abierta de VS Code. Para una PC
+que permanecerá encendida, usa PM2 como supervisor: reinicia el proceso si
+falla, limita su memoria y conserva los logs fuera del repositorio.
+
+Instala PM2 una sola vez desde PowerShell:
+
+```powershell
+npm install --global pm2
+pm2 install pm2-logrotate
+pm2 set pm2-logrotate:max_size 10M
+pm2 set pm2-logrotate:retain 7
+pm2 set pm2-logrotate:compress true
+```
+
+Desde la raíz del repositorio, inicia el servicio:
+
+```powershell
+pnpm service:start
+pm2 save
+```
+
+Comandos útiles:
+
+```powershell
+pnpm service:status
+pnpm service:logs
+pnpm service:restart
+pnpm service:stop
+```
+
+Para iniciar el bot automáticamente después de reiniciar Windows, instala el
+arranque de PM2 una sola vez y vuelve a guardar la lista:
+
+```powershell
+npm install --global pm2-windows-startup
+pm2-startup install
+pm2 save
+```
+
+El archivo `ecosystem.config.cjs` ejecuta el bundle compilado, carga `.env`,
+reinicia ante errores, reinicia si supera `512 MB`, espera entre reintentos y
+usa logs rotativos de 10 MB. No actives `watch`: el bot no debe recompilarse
+ni reiniciarse por cambios de archivos durante la operación normal.
+
+Si Copilot modifica el código, valida y recompila antes de reiniciar:
+
+```powershell
+pnpm typecheck
+pnpm test:ocr
+pnpm build
+pnpm service:restart
+```
+
 Si `DISCORD_TOKEN` no está configurado, el servidor HTTP arranca pero el bot se
 mantiene desactivado. Para que las funciones del bot trabajen correctamente
 deben estar configurados ambos valores, `DISCORD_TOKEN` y `MONGODB_URI`.

@@ -84,12 +84,34 @@ const ALL_COMMANDS = [
 ];
 
 let discordClient: Client | null = null;
+let schedulerStarted = false;
+let isStopping = false;
+let reconnectTimer: NodeJS.Timeout | null = null;
 
 export function getDiscordClient(): Client | null {
   return discordClient;
 }
 
+function wait(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+export async function stopBot(): Promise<void> {
+  isStopping = true;
+  if (reconnectTimer) {
+    clearTimeout(reconnectTimer);
+    reconnectTimer = null;
+  }
+
+  if (discordClient) {
+    discordClient.destroy();
+    discordClient = null;
+  }
+}
+
 export async function startBot(): Promise<void> {
+  if (discordClient || isStopping) return;
+
   const token = process.env["DISCORD_TOKEN"];
   if (!token) {
     logger.warn("DISCORD_TOKEN not set — Discord bot disabled");
@@ -126,13 +148,17 @@ export async function startBot(): Promise<void> {
       logger.error({ err }, "Failed to register slash commands");
     }
 
-    // Start background schedulers
-    startScheduler(client);
-    startWeeklyLeaderboard(client);
-    startInactivityChecker(client);
-    startWeeklyReport(client);
-    startEventoScheduler(client);
-    startPollScheduler(client);
+    // A Discord reconnect can emit ready more than once. Start each scheduler
+    // once so a long-running bot never accumulates duplicate intervals.
+    if (!schedulerStarted) {
+      schedulerStarted = true;
+      startScheduler(client);
+      startWeeklyLeaderboard(client);
+      startInactivityChecker(client);
+      startWeeklyReport(client);
+      startEventoScheduler(client);
+      startPollScheduler(client);
+    }
   });
 
   client.on(Events.InteractionCreate, async (interaction: Interaction) => {
@@ -162,13 +188,25 @@ export async function startBot(): Promise<void> {
   });
 
   client.on(Events.Invalidated, () => {
+    if (isStopping || reconnectTimer) return;
     logger.warn("Discord session invalidated — reconnecting in 10s");
-    setTimeout(() => {
+    reconnectTimer = setTimeout(() => {
+      reconnectTimer = null;
       client.login(token).catch((err) => logger.error({ err }, "Reconnect failed"));
     }, 10_000);
   });
 
-  await client.login(token);
+  let retryDelay = 5_000;
+  while (!isStopping) {
+    try {
+      await client.login(token);
+      return;
+    } catch (err) {
+      logger.error({ err, retryDelay }, "Discord login failed — retrying");
+      await wait(retryDelay);
+      retryDelay = Math.min(retryDelay * 2, 60_000);
+    }
+  }
 }
 
 async function handleChatCommand(interaction: ChatInputCommandInteraction): Promise<void> {

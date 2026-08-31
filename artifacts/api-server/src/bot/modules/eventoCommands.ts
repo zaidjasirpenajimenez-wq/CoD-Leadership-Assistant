@@ -367,7 +367,11 @@ export async function handleEventoButton(interaction: ButtonInteraction): Promis
 
 /** Run every minute from startScheduler — sends DM reminders 30 min before event */
 export function startEventoScheduler(client: Client): void {
+  let running = false;
+
   setInterval(async () => {
+    if (running) return;
+    running = true;
     try {
       const now      = new Date();
       const in30     = new Date(now.getTime() + 31 * 60_000);
@@ -414,6 +418,8 @@ export function startEventoScheduler(client: Client): void {
       );
     } catch (err) {
       logger.error({ err }, "Evento scheduler error");
+    } finally {
+      running = false;
     }
   }, 60_000);
 

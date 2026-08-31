@@ -163,13 +163,18 @@ export async function handleTimerCommand(
 /** Lightweight scheduler — checks every 60s for due timers and expiring NAP pacts */
 export function startScheduler(client: Client): void {
   const INTERVAL_MS = 60_000;
+  let running = false;
 
   setInterval(async () => {
+    if (running) return;
+    running = true;
     try {
       await fireDueTimers(client);
       await checkExpiringPacts(client);
     } catch (err) {
       logger.error({ err }, "Scheduler tick error");
+    } finally {
+      running = false;
     }
   }, INTERVAL_MS);
 
@@ -259,8 +264,11 @@ async function checkExpiringPacts(client: Client): Promise<void> {
 export function startInactivityChecker(client: Client): void {
   const INTERVAL_MS = 60 * 60_000; // every hour
   let lastCheck = "";
+  let running = false;
 
   setInterval(async () => {
+    if (running) return;
+    running = true;
     try {
       const now = new Date();
       // Only run once per day at 08:00 UTC
@@ -302,6 +310,8 @@ export function startInactivityChecker(client: Client): void {
       }
     } catch (err) {
       logger.error({ err }, "Inactivity checker error");
+    } finally {
+      running = false;
     }
   }, INTERVAL_MS);
 
@@ -313,8 +323,11 @@ export function startWeeklyLeaderboard(client: Client): void {
   const CHECK_INTERVAL = 5 * 60_000; // Check every 5 minutes
 
   let lastReset = "";
+  let running = false;
 
   setInterval(async () => {
+    if (running) return;
+    running = true;
     try {
       const now = new Date();
       // 1st of month, 00:00–00:09 UTC window
@@ -330,6 +343,8 @@ export function startWeeklyLeaderboard(client: Client): void {
       }
     } catch (err) {
       logger.error({ err }, "Monthly leaderboard scheduler error");
+    } finally {
+      running = false;
     }
   }, CHECK_INTERVAL);
 

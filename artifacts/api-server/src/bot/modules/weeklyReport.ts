@@ -11,10 +11,16 @@ function getISOWeek(d: Date): number {
 }
 
 export function startWeeklyReport(client: Client): void {
+  let running = false;
+
   setInterval(async () => {
+    if (running) return;
+    running = true;
     const now = new Date();
-    if (now.getUTCDay() !== 0) return;   // solo domingos
-    if (now.getUTCHours() !== 0) return; // 00:00 UTC = 19:00 COT
+    if (now.getUTCDay() !== 0 || now.getUTCHours() !== 0) {
+      running = false;
+      return;
+    }
 
     const week = getISOWeek(now);
 
@@ -23,6 +29,7 @@ export function startWeeklyReport(client: Client): void {
       configs = await GuildConfig.find({ "channels.weeklyReport": { $exists: true, $ne: null } }).lean();
     } catch (err) {
       logger.error({ err }, "Weekly report: failed to query guild configs");
+      running = false;
       return;
     }
 
@@ -35,6 +42,7 @@ export function startWeeklyReport(client: Client): void {
         logger.error({ err, guildId: config.guildId }, "Weekly report: failed to post");
       }
     }
+    running = false;
   }, 60 * 60 * 1000);
 }
 
