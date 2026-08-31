@@ -3,11 +3,8 @@ import { logger } from "./lib/logger";
 import { startBot } from "./bot/client";
 import { terminateOcrWorker } from "./bot/ocr";
 
-const rawPort = process.env["PORT"];
-
-if (!rawPort) {
-  throw new Error("PORT environment variable is required but was not provided.");
-}
+// Replit and cloud hosts inject PORT, while local development uses 8080.
+const rawPort = process.env["PORT"] ?? "8080";
 
 const port = Number(rawPort);
 
